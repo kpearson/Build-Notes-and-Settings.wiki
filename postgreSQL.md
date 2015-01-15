@@ -36,22 +36,32 @@ The best way I know of to confirm whether an instance of postgres is running is 
 Brew install Postgres is my first choise.  I find this the most direct way to get up and running. Also this method seams to work perticularly well for Rails applications.
 
 Asumming you have [xcode], [curL], and [Homebrew]  
-run `brew install postgres`  
+enter  
+```
+brew install postgres
+```
 After it finishes READ the caveats!!!
 
 What you need to do fallowing the instalation is link the Postgres application plist file to the system LaunchAgnet. To do this first we need to make the LaunchAgent directory.  
 From the caveats, Enter  
 `mkdir -p ~/Library/LaunchAgents`
 Second we will create the link to LaunchAgent directory.
-Again from the caveats, Enter  
-`ln -sfv /usr/local/opt/postgresql/*.plist ~/Library/LaunchAgents`
+Again from the caveats,  
+Enter  
+```
+ln -sfv /usr/local/opt/postgresql/*.plist ~/Library/LaunchAgents
+```
 
-This third command will start the server imediatly.  After this if you chouse to have it start when you login it will be their for you with no more effort needed.  (If your using Launchy you **don't** need to run this command.)  
-`launchctl load ~/Library/LaunchAgents/homebrew.mxcl.postgresql.plist`  
+This third command will start the server imediatly.  After this if you chouse to have it start when you login it will be their for you with no more effort needed.  (If your using Launchy you **don't** need to run this command.) 
+Enter   
+```
+launchctl load ~/Library/LaunchAgents/homebrew.mxcl.postgresql.plist
+```  
 
 Once all that is done enter `which psql`. Were looking for this `/usr/local/bin/psql` which tells us that were using the Homebrew version.
 
 If this is your first time installing postgres using homebrew you need to create a datatbase.
+Enter  
 ```shell
 initdb `whoami`
 ```
