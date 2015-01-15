@@ -19,9 +19,9 @@ Check if you already have [Homebrew] installed using the command `which brew` if
 
 The install command found on the main page of the [Homebrew] site.  
 As of this writing:  
-```shell
+```
 ruby -e "$(curl -fsSL https://raw.github.com/Homebrew/homebrew/go/install)"
-```  
+```
 
 If you didn't have xcode installed at this point, you will be promped to install it.  Hit the install button and put on some coffee this is going to take a while.
 
