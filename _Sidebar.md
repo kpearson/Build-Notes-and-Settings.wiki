@@ -1,6 +1,6 @@
 **Pages**  
 Rails:  
-> Rails from zero  
+  Rails from zero  
   Auth and Auth  
   Rspec
   
