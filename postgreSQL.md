@@ -36,24 +36,27 @@ The best way I know of to confirm whether an instance of postgres is running is 
 Brew install Postgres is my first choise.  I find this the most direct way to get up and running. Also this method seams to work perticularly well for Rails applications.
 
 Asumming you have [xcode], [curL], and [Homebrew]  
-enter  
+enter:  
 ```
 brew install postgres
 ```
 After it finishes READ the caveats!!!
 
 What you need to do fallowing the instalation is link the Postgres application plist file to the system LaunchAgnet. To do this first we need to make the LaunchAgent directory.  
-From the caveats, Enter  
-`mkdir -p ~/Library/LaunchAgents`
+From the caveats,  
+enter:
+```  
+mkdir -p ~/Library/LaunchAgents
+```
 Second we will create the link to LaunchAgent directory.
 Again from the caveats,  
-Enter  
+enter:  
 ```
 ln -sfv /usr/local/opt/postgresql/*.plist ~/Library/LaunchAgents
 ```
 
 This third command will start the server imediatly.  After this if you chouse to have it start when you login it will be their for you with no more effort needed.  (If your using Launchy you **don't** need to run this command.) 
-Enter   
+enter:   
 ```
 launchctl load ~/Library/LaunchAgents/homebrew.mxcl.postgresql.plist
 ```  
