@@ -52,7 +52,9 @@ This third command will start the server imediatly.  After this if you chouse to
 Once all that is done enter `which psql`. Were looking for this `/usr/local/bin/psql` which tells us that were using the Homebrew version.
 
 If this is your first time installing postgres using homebrew you need to create a datatbase.
-`initdb /`whoami/``
+```
+initdb /`whoami/`
+```
 
 
 
