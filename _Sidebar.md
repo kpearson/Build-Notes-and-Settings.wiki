@@ -1,8 +1,8 @@
 **Pages**  
 Rails:  
 . . *Rails from zero*  
-. . Auth and Auth  
-. . Rspec
+. . *Auth and Auth  *
+. . *Rspec*
   
 PostgreSQL  
 Git  
