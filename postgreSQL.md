@@ -55,11 +55,11 @@ enter:
 ln -sfv /usr/local/opt/postgresql/*.plist ~/Library/LaunchAgents
 ```
 
-This third command will start the server imediatly.  After this if you chouse to have it start when you login it will be their for you with no more effort needed.  (If your using Launchy you **don't** need to run this command.) 
+This third command will start the server imediatly.  After this if you chouse to have it start when you login it will be their for you with no more effort needed.  (If your using Launchy you **don't** need to run this command.)  
 enter:   
 ```
 launchctl load ~/Library/LaunchAgents/homebrew.mxcl.postgresql.plist
-```  
+```
 
 Once all that is done enter `which psql`. Were looking for this `/usr/local/bin/psql` which tells us that were using the Homebrew version.
 
