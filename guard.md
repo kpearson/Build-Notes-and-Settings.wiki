@@ -20,7 +20,6 @@ After you bundle with the additions to the Gemfile, enter the folloing command t
 ```ruby
 guard init rspec
 ```
-***
 
 ##[Minitest][guard-minitest]
 For the [Minitest][guard-minitest] implementation add the following to the Gemfile (inside development group) and run bundler:  
@@ -36,16 +35,17 @@ After you bundle with the additions to the Gemfile, enter the folloing command t
 ```ruby
 guard init minitest
 ```
+***
 
 
 
 ##Install [Guard][Guard]
 The simplest way to install Guard is to use Bundler.  
-Add `guard` to a projects Gemfile and execute `bundle`.  
+Add `guard` to a projects Gemfile and run `bundle`.  
 
 Outside of the context of app devopment `gem install guard` works just as well.
 
-####Avoiding gem dependency issues
+####Avoiding gem/dependency problems
 Running `bundle binstub guard` will create `bin/guard` in your project, which means running `bin/guard` (tab completion will save you a key stroke or two) will have the exact same result as `bundle exec guard`  
 
 ####Resources
