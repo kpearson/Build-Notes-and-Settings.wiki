@@ -62,7 +62,7 @@ Guard shows a [Pry][pry] console whenever it has nothing to do and comes with so
 - r, reload: Reload all plugins.
 - o, scope: Scope Guard actions to plugins or groups.
 - s, show: Show all Guard plugins.
-- e, exit: Stop all plugins and quit Guard
+- e, exit: Stop all plugins and quit Guard  
 ***
 
 ##Install [Growl][Growl]
