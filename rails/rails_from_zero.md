@@ -35,12 +35,12 @@ group :development do
     gem 'guard-rspec', require: false
 end
 ```
-***
 With test frame work chosen and gems in place run:
 ```ruby
 bin/bundle
 ```
 Next (depending on the test-framework) run the installation generators:  
+
 __[Minitest]__  
 ```ruby
 rails generate minitest:install
@@ -55,18 +55,21 @@ __[Rspec]__
 rails generate minitest:install
 ```
 This adds the following files which are used for configuration:
-    * .rspec
-    * spec/spec_helper.rb
-    * spec/rails_helper.rb  
+    - .rspec
+    - spec/spec_helper.rb
+    - spec/rails_helper.rb  
 ```ruby
 guard init rspec
 ```
+
+***  
 
 Start Guard:
 ```ruby
 bundle exec guard
 ```
 
+Write first test!  
 
 ***
 
