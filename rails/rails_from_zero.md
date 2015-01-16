@@ -25,12 +25,12 @@ group :development do
     gem 'guard-minitest', require: false
 end
 ```
-Next run the installation generator:
+Next run the minitest installation generator:
 ```ruby
 rails generate minitest:install
 ```  
 This will add the `test_helper.rb` file to the `test` directory.  
-***
+#####Or
 __[Rspec]__  
 ```ruby
 gem 'rspec-rails'
@@ -40,7 +40,7 @@ group :development do
     gem 'guard-rspec', require: false
 end
 ```
-Next run the installation generator:
+Next run the Rspec installation generator:
 ```ruby
 rails generate minitest:install
 ```  
@@ -48,7 +48,8 @@ This adds the following files which are used for configuration:
     * .rspec
     * spec/spec_helper.rb
     * spec/rails_helper.rb  
-Run:
+***
+With test frame work chosen and gems in place run:
 ```ruby
 bin/bundle
 ```
