@@ -1,9 +1,14 @@
-osx 10.10.1  Jan 15, 2014
+*osx 10.10.1 | Jan 15, 2014*
 
-
+##Run [Guard][Guard]
+Launch Guard through Bundler with:
+```ruby
+bundle exec guard
+```
+Guard will look for a `Guardfile` in your current directory. If it does not find one, it will look in your `$HOME` directory for a `.Guardfile`.  
 
 ##[Rspec][guard-rspec]
-For the [Rspec][guard-rspec] implementation add the following to the Gemfile (inside development group):  
+For the [Rspec][guard-rspec] implementation add the following to the Gemfile (inside development group) and run bundler:  
 ```ruby
 group :development do
     gem 'growl',                     
@@ -15,10 +20,10 @@ After you bundle with the additions to the Gemfile, enter the folloing command t
 ```ruby
 guard init rspec
 ```
-
+***
 
 ##[Minitest][guard-minitest]
-For the [Minitest][guard-minitest] implementation add the following to the Gemfile (inside development group):  
+For the [Minitest][guard-minitest] implementation add the following to the Gemfile (inside development group) and run bundler:  
 ```ruby
 group :development do
     gem 'growl',                        
@@ -36,17 +41,32 @@ guard init minitest
 
 ##Install [Guard][Guard]
 The simplest way to install Guard is to use Bundler.  
-Add Guard to a projects Gemfile and execute `bundle`.  
+Add `guard` to a projects Gemfile and execute `bundle`.  
 
 Outside of the context of app devopment `gem install guard` works just as well.
+
+####Avoiding gem dependency issues
+Running `bundle binstub guard` will create `bin/guard` in your project, which means running `bin/guard` (tab completion will save you a key stroke or two) will have the exact same result as `bundle exec guard`  
+
+####Resources
+- [Guard Plugins]
+- [Command line options]
+
+####Guard Console
+Guard shows a [Pry][pry] console whenever it has nothing to do and comes with some Guard specific Pry commands:  
+- ↩, a, all: Run all plugins.
+- h, help: Show help for all interactor commands.
+- c, change: Trigger a file change.
+- n, notification: Toggles the notifications.
+- p, pause: Toggles the file listener.
+- r, reload: Reload all plugins.
+- o, scope: Scope Guard actions to plugins or groups.
+- s, show: Show all Guard plugins.
+- e, exit: Stop all plugins and quit Guard
 ***
 
-###Avoiding gem dependency issues
-Running `bundle binstub guard` will create `bin/guard` in your project, which means running `bin/guard` (tab completion will save you a key stroke or two) will have the exact same result as `bundle exec guard`
-
-
 ##Install [Growl][Growl]
-The [growl][growl_gem] gem is compatible with all versions of Growl and uses a command line tool [growlnotify][Growl] that must be separately downloaded and installed. The version of the command line tool must match your Growl version. The `growl` gem does **not** support multiple notification channels.
+The [growl][growl_gem] gem is compatible with all versions of [Growl][Growl] and uses a command line tool [growlnotify][Growl] that must be separately downloaded and installed. The version of the command line tool must match your Growl version. The `growl` gem does **not** support multiple notification channels.
 
 You have to download the installer for growlnotify from the [Growl download section][Growl].
 
@@ -61,9 +81,12 @@ end
 
 
 
+[Guard]: https://github.com/guard/guard
+[guard-rspec]: https://github.com/guard/guard-rspec
+[guard-minitest]: https://github.com/guard/guard-minitest
 [Growl]: http://growl.info/downloads
 [growl_gem]: https://rubygems.org/gems/growl
-[guard-minitest]: https://github.com/guard/guard-minitest
-[guard-rspec]: https://github.com/guard/guard-rspec
-[Guard]: https://github.com/guard/guard
 [Bundler]: http://bundler.io/
+[Guard Plugins]: https://rubygems.org/search?utf8=%E2%9C%93&query=guard-
+[Command line options]: https://github.com/guard/guard/wiki/Command-line-options-for-Guard
+[pry]: http://pryrepl.org/
