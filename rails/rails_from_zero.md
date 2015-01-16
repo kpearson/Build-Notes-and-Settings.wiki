@@ -16,44 +16,44 @@ rails new <app_name> --skip-test-unit
 
 Add gems to `Gemfile`:  
 
-- [Minitest]
-    ```ruby
-    gem 'minitest-rails'
-    group :development do
-        gem 'growl',                     
-        gem 'guard',                     
-        gem 'guard-minitest', require: false
-    end
-    ```
-    Next run the installation generator:
-    ```ruby
-    rails generate minitest:install
-    ```  
-    This will add the `test_helper.rb` file to the `test` directory.  
+__[Minitest]__
+```ruby
+gem 'minitest-rails'
+group :development do
+    gem 'growl',                     
+    gem 'guard',                     
+    gem 'guard-minitest', require: false
+end
+```
+Next run the installation generator:
+```ruby
+rails generate minitest:install
+```  
+This will add the `test_helper.rb` file to the `test` directory.  
 ***
-- [Rspec]  
-    ```ruby
-    gem 'rspec-rails'
-    group :development do
-        gem 'growl',                     
-        gem 'guard',                     
-        gem 'guard-rspec', require: false
-    end
-    ```
-    Next run the installation generator:
-    ```ruby
-    rails generate minitest:install
-    ```  
-    This adds the following files which are used for configuration:
-        * .rspec
-        * spec/spec_helper.rb
-        * spec/rails_helper.rb  
+__[Rspec]__  
+```ruby
+gem 'rspec-rails'
+group :development do
+    gem 'growl',                     
+    gem 'guard',                     
+    gem 'guard-rspec', require: false
+end
+```
+Next run the installation generator:
+```ruby
+rails generate minitest:install
+```  
+This adds the following files which are used for configuration:
+    * .rspec
+    * spec/spec_helper.rb
+    * spec/rails_helper.rb  
 Run:
 ```ruby
 bin/bundle
 ```
 
-
+***
 
 
 
@@ -147,7 +147,7 @@ end
 
 
 
-
+[factory_girl]: https://github.com/thoughtbot/factory_girl
 [Guard]: https://github.com/guard/guard
 [guard-rspec]: https://github.com/guard/guard-rspec
 [guard-minitest]: https://github.com/guard/guard-minitest
