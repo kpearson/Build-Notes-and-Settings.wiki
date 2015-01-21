@@ -1,7 +1,6 @@
 #Kit's Rails Development Environment
 ###Configuration, settings and other useful bits and pieces.
 
-
 ## RVM
 
 ##Unix
@@ -15,7 +14,6 @@ https://github.com/maltize/sublime-text-2-ruby-tests
 To install, <code>cd</code> into to your Sublime Text 2 <code>Packages</code> directory
 
 OS X: <pre><code>cd ~/Library/Application\ Support/Sublime\ Text\ 2/Packages</code></pre>
-
 
 and clone the repository using the command below:
 

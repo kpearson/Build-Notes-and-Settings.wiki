@@ -69,6 +69,18 @@ Enter
 initdb `whoami`
 ```
 
+##Usage
+###Save a data set:
+```
+pg_dump -O -F t <dbmane> > <dbname_dump>
+```
+Restore: Be in the directory with dump_file.
+```
+pg_restore -C -d <database_name_to_revive_data> <name_of_saved_data_set>
+```
+
+
+
 
 
 

@@ -6,7 +6,9 @@ Add `rspec-rails` to the `Gemfile` (inside `:development` and `:test` groups) an
 group :development do                   
     gem 'rspec-rails'
 end
-```  
+```
+
+
 Initialize the `spec/` directory (where specs will reside) with:
 ```ruby
 rails generate rspec:install
@@ -18,16 +20,20 @@ This adds the following files which are used for configuration:
 Check the comments in each file for more information.  
 
 ##Useage
+
 Use the rspec command to run your specs:
+
 ```ruby
 bundle exec rspec
 ```
+
 Specs can also be run via `rake spec`, though this command may be slower to start than the `rspec` command.
 
 In Rails 4, you may want to create a binstub for the `rspec` command so it can be run via `bin/rspec`:
+
 ```ruby
 bundle binstubs rspec-core
-```  
+```
 
 ####Generators
 Once installed, RSpec will generate spec files instead of Test::Unit test files when commands like `rails generate model` and `rails generate controller` are used.
@@ -92,7 +98,7 @@ In controller and request specs, apply to the response object:
 ```ruby
 expect(response).to have_http_status(201)
 expect(response).not_to have_http_status(:created)
-```  
+```
 
 In feature specs, apply to the page object:  
 

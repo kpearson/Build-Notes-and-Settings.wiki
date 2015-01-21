@@ -4,4 +4,29 @@ This page is a quick refrence guid to git.
 | osx 10.10.1 | Jan 14, 2015 |
 
 
-s
+```
+git browse
+```
+
+```
+git push origin HEAD -f  
+```
+
+```
+git checkout --track <remote>/<branch_name>
+```
+
+If you forget to make a new working branch:
+```
+git checkout -b <branch_name>
+```
+
+
+###Rebase
+```
+git rebase
+```
+
+Needs to be folloed by:
+```
+git push -f
