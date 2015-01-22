@@ -1,4 +1,4 @@
-osx 10.10.1     Jan 14, 2015  
+osx 10.10.1   |  Jan 14, 2015  
 PostgreSQL the standard database server for many production web applications. Not to mention required by [Heroku].
 ***
 ##postgress commands
@@ -40,23 +40,27 @@ enter:
 ```shell
 brew install postgres
 ```
+
 After it finishes READ the caveats!!!
 
 What you need to do fallowing the instalation is link the Postgres application plist file to the system LaunchAgnet. To do this first we need to make the LaunchAgent directory.  
 From the caveats,  
 enter:
+
 ```shell
 mkdir -p ~/Library/LaunchAgents
 ```
 Second we will create the link to LaunchAgent directory.
 Again from the caveats,  
-enter:  
+enter:
+
 ```
 ln -sfv /usr/local/opt/postgresql/*.plist ~/Library/LaunchAgents
 ```
 
 This third command will start the server imediatly.  After this if you chouse to have it start when you login it will be their for you with no more effort needed.  (If your using Launchy you **don't** need to run this command.)  
-enter:   
+enter:
+
 ```shell
 launchctl load ~/Library/LaunchAgents/homebrew.mxcl.postgresql.plist
 ```

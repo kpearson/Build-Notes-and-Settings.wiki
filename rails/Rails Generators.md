@@ -7,9 +7,7 @@
 
 ###Creating Tables
 If the migration name is of the form "CreateXXX" and is followed by a list of column names and types then a migration creating the table XXX with the columns listed will be generated. For example:
-```ruby
-bin/rails generate migration CreateProducts name:string part_number:string
-```
+`bin/rails generate migration CreateProducts name:string part_number:string`
 generates:
 ```ruby
 class CreateProducts < ActiveRecord::Migration
@@ -26,14 +24,10 @@ end
 
 ####Adding Columns
 Generate an empty but corectly named migration file:  
-```
-bin/rails generate migration AddPartNumberToProducts
-```
+`bin/rails generate migration AddPartNumberToProducts`
 
 Include a list of column names and types:  
-```
-bin/rails generate migration AddPartNumberToProducts part_number:string
-```
+`bin/rails generate migration AddPartNumberToProducts part_number:string`
 
 will generate:
 ```ruby

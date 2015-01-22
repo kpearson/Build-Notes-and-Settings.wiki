@@ -2,9 +2,9 @@
 *osx 10.10.1   |  Jan 14, 2015*
 
 #Up and Running
-Assuming dependency: RVM of rbenv, Bundler, ....  
+Assuming dependency: RVM of rbenv, Bundler, ....
 
-Create a new Rails app:  
+Create a new Rails app:
 ```ruby
 rails new <app_name>
 ```
@@ -14,78 +14,73 @@ if using Rspec:
 ```ruby
 rails new <app_name> --skip-test-unit
 ```
-*note: `-T `is equivalent to `--skip-test-unit`.  Both are only used on the `rails new` command.*  
+*note: `-T `is equivalent to `--skip-test-unit`.  Both are only used on the `rails new` command.*
 
 
 
-Add gems to `Gemfile`:  
+Add gems to `Gemfile`:
 
 __[Minitest]__
+
 ```ruby
 group :test, :development do
   gem 'pg'
   gem 'minitest-rails'
   gem 'capybara'
   gem 'launchy'
-  gem 'growl',                     
-  gem 'guard',                     
+  gem 'growl',
+  gem 'guard',
   gem 'guard-minitest', require: false
 end
 ```
 
 ####Or
 
-__[Rspec]__  
+__[Rspec]__
+
 ```ruby
 group :test, :development do
   gem 'pg'
   gem 'rspec-rails'
   gem 'capybara'
   gem 'launchy'
-  gem 'growl',                     
-  gem 'guard',                     
+  gem 'growl',
+  gem 'guard',
   gem 'guard-rspec', require: false
 end
 ```
 
 
 With test frame work chosen and gems in place run:
-```ruby
-bin/bundle
-```
+`bin/bundle`
 
-Next (depending on the test-framework) run the installation generator:  
+Next (depending on the test-framework) run the installation generator:
 
-__[Minitest]__  
-```ruby
-rails generate minitest:install
-```
-This will add the `test_helper.rb` file to the `test` directory.  
+__[Minitest]__
+
+`rails generate minitest:install`
+This will add the `test_helper.rb` file to the `test/` directory.
 
 
 ####Or
 
 __[Rspec]__
 
-```ruby
-rails generate rspec:install
-```
+`rails generate rspec:install`
 This adds the following files which are used for configuration:
     - .rspec
     - spec/spec_helper.rb
-    - spec/rails_helper.rb  
+    - spec/rails_helper.rb
 
 
-Guard generator:
+__[Guard] generator:__
 
-```ruby
-guard init rspec __or__ minitest
-```
+`guard init rspec __or__ minitest`
 
-***  
+***
 
 ##Postgres
-Setup postgres in Production, Test and/or Development.  
+Setup postgres in Production, Test and/or Development.
 By editing the adapter argument in `database.yml` the `rake db:create` and `rake db:migrate` take care of the rest.
 Example: `config/database.yml`
 
@@ -113,29 +108,26 @@ production:
 ```
 
 
-Create a the Dev Database named in the database.yml file.  
-__`bin/rake db:create`__  
+Create a the Dev Database named in the database.yml file.
+__`bin/rake db:create`__
 Run:
-__`bin/rake db:migrate`__  
-Creates the test Database named in the database.yml file and runs the migrations, creating the db tables in test and development databases.   
+__`bin/rake db:migrate`__
+Creates the test Database named in the database.yml file and runs the migrations, creating the db tables in test and development databases.
 
 ***
 
 Start Guard:
-```ruby
-bundle exec guard
-```
+`bundle exec guard`
 
-##Unicorn  
-Unicorn in development.
+##Unicorn
+//TODO: Unicorn in development.
 
-##Rspec 
-
-
+##Rspec
 
 ###Feature test ([Capybara])
-Add a the named spec file in `spec/feature` directory.  
+Add a the named spec file in `spec/feature` directory.
 In the top of the new spec file:
+
 ```ruby
 require 'spec_helper'
 ```
@@ -144,34 +136,72 @@ require 'spec_helper'
 
 
 
-##Capybara  
-With `gem  'capybara'` in the `Gemfile` and bundled.  
-Add `require 'capybara/rails'` to  
-- if Rspec `spec/rails_helper.rb`  
-- if Minitest `test/test_helper.rb`  
+##Capybara
+With `gem  'capybara'` in the `Gemfile` and bundled.
+Add `require 'capybara/rails'` to
+- if Rspec `spec/rails_helper.rb`
+- if Minitest `test/test_helper.rb`
 Add `include Capybara::DSL` to the given *integration* test file.
 
-*Overview of DSL*   
+*Overview of DSL*
 - have_content '__'
-- 
+-
 
 
 
 
 
 ##Heroku
-From the command line with in the project dir.
+
+####Commands
+
+From with in the project dir.
+`Heroku create <app_name>`
+
+Rename command:
+`Heroku apps:rename <new_name>`
+
+Create and Migrate DB:
+`heroku rake db:create`
+
+`heroku rake db:migrate`
+
+prep app for Heroku
+`rake assets:precompile`
+
+Undo precompile
+`rake assets:clobber`
+
+####Utilities
+
+[rails_12factor] gem
+12factor is gem created by [Heroku] to override any setting nesesarry to host an on Heroku.
 ```ruby
-Heroku create <app_name>
-```
-Rename command for an up and running app.
-```
-Heroku apps:rename <new_name>
+gem 12factor
 ```
 
+####Confiraration
+
+
+```ruby
+# Disable serving static files from the `/public` folder by default since
+# Apache or NGINX already handles this.
+config.serve_static_files = ENV['RAILS_SERVE_STATIC_FILES'].present?
+
+# Compress JavaScripts and CSS.
+config.assets.js_compressor = :uglifier
+# config.assets.css_compressor = :sass
+
+# Do not fallback to assets pipeline if a precompiled asset is missed.
+config.assets.compile = false
+```
+
+
+##seccret environmental veriable
+`rake TODO
 
 ##dotenv
-With `gem 'dotenv'` in the `Gemfile` and bundled.  
+With `gem 'dotenv'` in the `Gemfile` and bundled.
 Create a `.env` file in the application root.
 Add secrets to `.env` file.
 
@@ -180,7 +210,7 @@ MAPS_KEY=<key>
 ```
 
 In the `secrets.yml` file
-Add the secret to each development environment.  
+Add the secret to each development environment.
 
 Example:
 ```ruby
@@ -224,15 +254,15 @@ Cookies can not be shard
 
 saving a shopping cart in a cookie would intail storing the item id and and user id.
 
-cookie stored carts are more fraginle but more consistantly stored. db carts require db interactions. 
+cookie stored carts are more fraginle but more consistantly stored. db carts require db interactions.
 
 
 
 ###Authentication
-
+//TODO
 
 ###Authorization
-
+//TODO
 
 ####Cancancan (don't use, find an other strategy)
 
@@ -241,20 +271,43 @@ Standards and options.
 
 ##Params
 
-##Views  
-###Partials
-[Rails guides][partials]  
+//TODO
 
+##Views
+dont do calculations in the view.
+dont quary the db in the view.
+
+
+###Scopes
+[Rails guides scopes][Scopes]
+
+Scopes are like class methods.
+
+```ruby
+class Article < ActiveRecord::Base
+  scopre :current, -> { where(current: true) }
+end
+```
+
+
+###Partials
+[Rails guides partials][partials]
+
+```ruby
+<%= render partial: "form" %>
+```
+
+#####Local Variables
 Passing Local Variables into partials:
 
 ```ruby
-<%= render partial: "form", locals: {zone: @zone} %
+<%= render partial: "form", locals: {zone: @zone} %>
 ```
 
 A partial can use its own layout file, just as a view can use a layout. For example, you might call a partial like this:
 
 ```ruby
-<%= render partial: "link_area", layout: "graybar" %
+<%= render partial: "link_area", layout: "graybar" %>
 ```
 
 This would look for a partial named _link_area.html.erb and render it using the layout _graybar.html.erb. Note that layouts for partials follow the same leading-underscore naming as regular partials, and are placed in the same folder with the partial that they belong to (not in the master layouts folder).
@@ -265,11 +318,17 @@ You can also pass in arbitrary local variables to any partial you are rendering 
 
 ```ruby
 <%= render partial: "product", collection: @products,
-           as: :item, locals: {title: "Products Page"} %
+           as: :item, locals: {title: "Products Page"} %>
 ```
 
+#####Shared Partials
+```ruby
+<%= render "shared/menu" %>
+```
 
-###Forms  
+That code will pull in the partial from app/views/shared/_menu.html.erb.
+
+###Forms
 
 ```
 <%= form_for :article do |f| %>
@@ -277,20 +336,37 @@ You can also pass in arbitrary local variables to any partial you are rendering 
     <%= f.label :title %><br>
     <%= f.text_field :title %>
   </p>
- 
+
   <p>
     <%= f.label :text %><br>
     <%= f.text_area :text %>
   </p>
- 
+
   <p>
     <%= f.submit %>
   </p>
 <% end %>
 ```
 
+###Helper Methods
+[ActionView helpers]
+
+[form helpers]
+
+#####Custom Helper
+Custome live in the helpers dir in app root.
+
+To use:
+```ruby
+class ArticlesController < ApplicationController
+  include ArticlesHelper
+end
+```
+
+
 ###Flash Messages
 
+//TODO
 
 ###Links
 ```ruby
@@ -308,9 +384,9 @@ You can also pass in arbitrary local variables to any partial you are rendering 
 
 
 
-
-
-
+[rails_12factor]: https://github.com/heroku/rails_12factor
+[ActionView helpers]: http://api.rubyonrails.org/classes/ActionView/Helpers/TextHelper.html
+[form helpers]: http://guides.rubyonrails.org/form_helpers.html
 [Routing]: http://edgeguides.rubyonrails.org/routing.html
 [factory_girl]: https://github.com/thoughtbot/factory_girl
 [Guard]: https://github.com/guard/guard
@@ -324,5 +400,6 @@ You can also pass in arbitrary local variables to any partial you are rendering 
 [Command line options]: https://github.com/guard/guard/wiki/Command-line-options-for-Guard
 [pry]: http://pryrepl.org/
 [partials]: http://guides.rubyonrails.org/layouts_and_rendering.html#using-partials
+[Scopes]: http://guides.rubyonrails.org/active_record_querying.html#scopes
 [Rspec feature tests]: https://github.com/rspec/rspec-rails#feature-specs
 [Capybara]: https://github.com/jnicklas/capybara
